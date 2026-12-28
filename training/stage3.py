@@ -59,8 +59,8 @@ def save_keyframe_grid(scene_id: str, arm_frames: dict[str, np.ndarray], out_pat
     canvas = Image.new("RGB", (left_pad + ncols * tw + (ncols + 1) * gap, top_pad + nrows * th + (nrows + 1) * gap), (18, 22, 26))
     draw = ImageDraw.Draw(canvas)
     try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 14)
-        font_sm = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 12)
+        font = ImageFont.truetype("DejaVuSans-Bold.ttf", 14)
+        font_sm = ImageFont.truetype("DejaVuSans.ttf", 12)
     except Exception:
         font = font_sm = ImageFont.load_default()
 
