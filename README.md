@@ -34,7 +34,11 @@ python -m apparatus.generate "A red steam train crosses a stone arch bridge over
 
 The first check downloads only the 467 MB connector and runs on CPU. Video generation downloads the frozen Qwen4 FP8 backbone and both Wan experts plus the VAE and scheduler. Use a CUDA environment with native FP8 support and ample disk space. The research run used a 96 GiB RTX PRO 6000 Blackwell. Inputs are truncated to 190 text tokens. The default output is a silent 576 × 320 clip with 21 frames at 16 fps.
 
-The connector passed strict weight loading and a finite-output check. The videos below come from the original three-stage pipeline. The standalone CLI combines those stages for one prompt and has not been validated end to end on a fresh GPU.
+The public CLI passed a single-prompt GPU test with cached backbones. The S01 rerun produced 21 decodable frames. It preserved the train and arch bridge with a different composition. Sampling and decoding took 23.36 seconds and peaked at 57.49 GiB. The full command sequence took 830 seconds including the CPU check and cold model loading on network disks. The eight pairs below come from the original three-stage pipeline.
+
+### What to look for
+
+The red train in S01 and the orange cat in S02 are recognizable in both runs. In S03 the connector clip shows the kitten retreating from spilled juice. The original gives a clearer view of the glass tipping. S04 changes a shared scene into a split composition. Both S05 clips show winter fishing, with a wider river view in the original. Neither S06 clip clearly completes the umbrella-to-bookshop sequence. S07 preserves the paper boat in both runs, with clearer green matcha in the original. In S08 the original starts with a key in hand while the connector produces a ring-like object. The fixed 21-frame budget limits multi-action shots. These observations come from a visual review of development examples.
 
 ## Compare the same prompt and seed
 
@@ -52,6 +56,8 @@ The eight scenes were used during development. The links cover all eight for bot
 | S08 storyboard shift | 16007 | [Original](https://huggingface.co/alexever/Litho-Qwen4-Wan/resolve/main/examples/08-official.mp4) | [Apparatus](https://huggingface.co/alexever/Litho-Qwen4-Wan/resolve/main/examples/08-apparatus.mp4) |
 
 ## What we learned
+
+[GPU checks](examples/smoke.json) used cached upstream weights and an existing Python environment. The two H3 room clips contained unintended speech or piano-like tones. The [Drama comparison](https://huggingface.co/alexever/Litho-Qwen4-Drama/blob/main/comparison.json) shows regressions on short prompts. The inference CLI completed a short speech test with a private candidate.
 
 The Wan bridge can be fitted with text alone using teacher features and frozen attention projections. H3 needed separate alignment of dialogue tags and dialogue content. Drama still trails the original speech model on the long reading. Each model card documents its own comparison and limitations. We have not established quality parity or measured a multi-generator serving speedup.
 

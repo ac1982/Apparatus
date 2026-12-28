@@ -1,0 +1,80 @@
+{
+  "hardware": "RTX PRO 6000 Blackwell",
+  "code": {
+    "wan_drama": "e6ca9a7a8cafb7f9302ca25bed4ffd776facdf48",
+    "h3": "da7b919b886ce88f07a676f382e1786e3e7cfd69"
+  },
+  "setup": "Preloaded upstream checkpoints and dependencies. One process at a time. Wall time includes model loading, excludes downloads. Wan includes the CPU check.",
+  "runs": {
+    "drama": {
+      "seed": 7000,
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "duration": "1.996916"
+        }
+      ],
+      "sha256": "a0761be00fa1c57061401babd5fe1a085eef1b5ebd73e4e66f0ed4de9b974381",
+      "peak_dbfs": -4.1,
+      "wall_seconds": 97
+    },
+    "wan": {
+      "seed": 16000,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 576,
+          "height": 320,
+          "duration": "1.312500",
+          "nb_frames": "21"
+        }
+      ],
+      "sha256": "539c8ed63a3f1077c232dd5f50dae42ba2490a469591a017f702a3956b1dec51",
+      "wall_seconds": 830,
+      "sampling_peak_GiB": 57.49
+    },
+    "h3": {
+      "seed": 4200,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 704,
+          "duration": "5.166667",
+          "nb_frames": "124"
+        },
+        {
+          "codec_name": "aac",
+          "sample_rate": "32000",
+          "duration": "5.175000",
+          "nb_frames": "163"
+        }
+      ],
+      "sha256": "5ba4aba463378dd641358b3e44dc8edc355b881f2c8e24a05ae1492091eb4bf1",
+      "peak_dbfs": -18.2,
+      "wall_seconds": 643
+    },
+    "room": {
+      "seed": 4200,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 704,
+          "duration": "5.166667",
+          "nb_frames": "124"
+        },
+        {
+          "codec_name": "aac",
+          "sample_rate": "32000",
+          "duration": "5.175000",
+          "nb_frames": "163"
+        }
+      ],
+      "sha256": "ee5dcc3e250a96b118ceb1186bec0beb90d04579724e846ec1130ee9ef5e8f37",
+      "peak_dbfs": -31.9,
+      "wall_seconds": 218
+    }
+  }
+}
