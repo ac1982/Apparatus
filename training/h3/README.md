@@ -10,7 +10,7 @@ Run from the repository root in the Python 3.12 environment described in the mai
 
 ```sh
 hf auth login
-python -m apparatus.render_h3 "A ceramic cup rests on a table. A soft breeze stirs the curtains. Quiet room tone. No music." --frames 41 --output cup.mp4
+python -m apparatus.render_h3 "A ceramic cup rests on a table. A soft breeze stirs the curtains. Quiet room tone. No music." --frames 124 --output cup.mp4
 ```
 
 The first run needs a large download and a CUDA GPU. The reference hardware has 96 GiB of VRAM. The script loads Qwen4 first, extracts prompt features and releases it before loading the video and audio models. It uses the [LightX2V 8-step adapter](https://huggingface.co/lightx2v/Minimax-h3-Turbo) and the Diffusers layout of [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3). Bring your own local copies with `--connector`, `--h3-dir`, and `--lora-dir`. Pass `--first-image` and optionally `--last-image` for FL2VA. Choose a new output name on each run. The CLI writes a generated-media identifier in the MP4 metadata. For Chinese dialogue, wrap a line as `<d>[Chinese] 你好。</d>`.

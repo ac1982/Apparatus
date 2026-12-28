@@ -14,7 +14,7 @@ Before loading either backbone, run `python -m examples.verify_release Wan` (or 
 
 
 * **Wan** — Run `python -m examples.check_wan` to check the file hash and tensor compatibility without a GPU. Run the main README example for the full generation test.
-* **H3** — Use the short T2VA example in [the H3 guide](training/h3/README.md). Verify that there is one video stream and one audio stream. The 41-frame example is roughly 1.7 seconds at 24 fps.
+* **H3** — Use the short T2VA example in [the H3 guide](training/h3/README.md). Verify that there is one video stream and one audio stream. The 124-frame example is roughly 5.17 seconds at 24 fps.
 * **Drama** — The retrained weights are withheld after quality review. Only if the operator has supplied compatible local weights, follow [the speech recipe](training/drama/README.md). Verify a decodable, non-silent 44.1 kHz MP3. Report any generation that hits the frame cap.
 
 Use `ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,sample_rate,duration -of json FILE` and `ffmpeg -v error -xerror -i FILE -f null -` to check generated files. Report connector revision, seed, wall time and peak memory when available. Distinguish a tensor check from a complete generation run and from a quality benchmark.

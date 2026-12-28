@@ -506,8 +506,11 @@ def main():
     parser.add_argument("--first-image", type=Path)
     parser.add_argument("--last-image", type=Path)
     args = parser.parse_args()
-    if not args.prompt.strip() or args.frames < 5 or args.frames % 4 != 1:
-        parser.error("Provide text and a frame count of 4n+1, n >= 1")
+    if not args.prompt.strip():
+        parser.error("Provide a nonempty prompt")
+    aligned_frames = ((args.frames - 5 + 16) // 17) * 17 + 5
+    if not 120 <= aligned_frames <= 360:
+        parser.error("H3 requires 5–15 seconds at 24 fps after alignment. Use 124 or 141 frames.")
     if args.last_image and not args.first_image:
         parser.error("--last-image requires --first-image")
     if args.output.suffix.lower() != ".mp4" or args.output.exists():
