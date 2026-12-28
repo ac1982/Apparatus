@@ -12,7 +12,7 @@ Can a language model gain a new way to express an idea while its own weights sta
 | Study | What the connector learns | Parameters | Available here |
 |---|---|---:|---|
 | [Wan](https://huggingface.co/alexever/Litho-Qwen4-Wan) | Predict the length and conditioning sequence for a video diffusion model | 116,813,571 | [Weights](https://huggingface.co/alexever/Litho-Qwen4-Wan/resolve/main/connector.safetensors), [code](apparatus/wan.py), [training](training/README.md), paired clips |
-| [H3](https://huggingface.co/alexever/Litho-Qwen4-H3) | Preserve dialogue boundaries while mapping text and vision features to audiovisual conditioning | 553,527,300 | [Architecture](apparatus/h3.py) and validation trace only |
+| [H3](https://huggingface.co/alexever/Litho-Qwen4-H3) | Preserve dialogue boundaries while mapping text and vision features to audiovisual conditioning | 553,527,300 | [V4 weights](https://huggingface.co/alexever/Litho-Qwen4-H3), [rendering and training](training/h3), validation trace |
 | [Drama](https://huggingface.co/alexever/Litho-Qwen4-Drama) | Generate speech hidden states causally from text and prior audio codes | 286,886,402 | [Architecture](apparatus/drama.py) and speech error rates only |
 
 Each interface has its own parameters and input contract. Wan uses layers 20, 30 and 40. H3 and Drama also use a layer-zero signal with different extraction points. Switching language backbones would require new alignment and evaluation.
@@ -54,10 +54,12 @@ The Wan bridge can be fitted with text alone using teacher features and frozen a
 
 ## Release boundaries
 
-Original code and the released Wan connector are under [Apache 2.0](LICENSE). No upstream model weights are bundled. H3 and Drama pages provide architecture studies with no trained checkpoints. Consult the [H3 terms](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) and [Fish Audio terms](https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE) before working with those upstream models.
+Original code and the released Wan connector are under [Apache 2.0](LICENSE). No upstream model weights are bundled. H3 weights require access approval. Drama currently provides architecture and metrics. Consult the [H3 terms](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) and [Fish Audio terms](https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE) before working with those upstream models.
 
 ## 中文导览
 
-我们冻结同一个 Qwen4 主干，分别学习视频、音视频与语音生成接口。Wan 已开放连接器权重、训练脚本和八组同种子对比。H3 与 Drama 目前只公开结构代码和评测记录。三个接口独立训练，尚未验证跨主干直接互换。
+我们冻结同一个 Qwen4 主干，分别学习视频、音视频与语音生成接口。Wan 已开放连接器权重、训练脚本和八组同种子对比。H3 已提供 V4 权重申请、生成和训练方法。Drama 目前提供结构代码和评测记录。三个接口独立训练，尚未验证跨主干直接互换。
 
 [Explore the collection](https://huggingface.co/collections/alexever/litho-apparatus-6b31b0bad558bc54c065b72d) · **AC @ Pulseweave Lab**
+
+**Powered by MiniMax H3** · **Built with Fish Audio**

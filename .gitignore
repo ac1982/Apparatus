@@ -6,3 +6,10 @@ __pycache__/
 work/
 .ruff_cache/
 *.mp4
+data/
+out/
+weights/
+*.mp3
+*.wav
+*.pth
+.venv/
