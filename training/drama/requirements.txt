@@ -1,0 +1,22 @@
+-r ../../requirements.txt
+torchaudio==2.9.1
+soundfile
+scipy
+hydra-core
+omegaconf
+loguru
+julius
+librosa
+argbind
+unidecode
+pyloudnorm
+flatten-dict
+randomname
+markdown2
+pystoi
+ffmpy
+audioread
+importlib-resources
+tensorboard
+matplotlib
+ipython
