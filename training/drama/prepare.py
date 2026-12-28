@@ -11,12 +11,10 @@ from huggingface_hub import snapshot_download
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--train", action="store_true", help="Include teacher, ASR and dataset")
-    parser.add_argument("--upstream-only", action="store_true", help="Use weights you already have")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--train", action="store_true", help="Include teacher, ASR and dataset")
+    mode.add_argument("--upstream-only", action="store_true", help="Use weights you already have")
     args = parser.parse_args()
-    if not args.train and not args.upstream_only:
-        snapshot_download("alexever/Litho-Qwen4-Drama", allow_patterns=["*.safetensors", "LICENSE", "Notice.txt"],
-                          local_dir="weights/drama")
     snapshot_download("Qwen/Qwen4-35B-A3B-FP8", revision="96ea0a8503cae69ab63ba4710bce595e50d2998e",
                       local_dir="data/qwen4")
     files = ["config.json", "model.safetensors.index.json", "codec.pth",
@@ -28,7 +26,7 @@ def main():
         snapshot_download("keithito/lj_speech", revision="e4450fcb46f8e8decabfb1f7311406e36f3b6596",
                           repo_type="dataset", allow_patterns=["main/train/*.parquet"], local_dir="data/lj")
         snapshot_download("facebook/wav2vec2-base-960h", revision="22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
-                          allow_patterns=["model.safetensors", "config.json", "vocab.json"], local_dir="data/asr")
+                          allow_patterns=["model.safetensors", "config.json", "vocab.json", "preprocessor_config.json", "tokenizer_config.json"], local_dir="data/asr")
     snapshot_download("fishaudio/drama-3", revision="9718202c34c295af2c12a665b715f2669797a2c3",
                       allow_patterns=files, local_dir="data/drama")
     rev = "0f8a12e8a651062fdee9c33a894bdccd3a8513f1"

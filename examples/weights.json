@@ -1,0 +1,14 @@
+{
+  "Wan": {
+    "revision": "1b340128712c8d1692b2936207705f99b8314600",
+    "sha256": {
+      "connector.safetensors": "21000dda6e057ecd010ff708d8f9d2fc084b57e46a49a148237551ef372e5825"
+    }
+  },
+  "H3": {
+    "revision": "4efe4d44b37363401bc22c1009b35c0ddc89bf90",
+    "sha256": {
+      "connector.safetensors": "5e5f16d80de413249b6144fe7f61d394041ebcb5f7a81cd2915e0dac4d228e51"
+    }
+  }
+}
