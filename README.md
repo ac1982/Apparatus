@@ -1,6 +1,6 @@
 # Litho Apparatus
 
-> **Intelligence should be free to choose its body.**  
+> **Intelligence should be free to choose its body.**
 > 智能应当拥有选择自己身体的自由。
 
 **AC @ Pulseweave Lab**  ·  [GitHub](https://github.com/ac1982/Apparatus) · [Collection](https://huggingface.co/collections/alexever/litho-apparatus-6b31b0bad558bc54c065b72d) · [Wan](https://huggingface.co/alexever/Litho-Qwen4-Wan) · [H3](https://huggingface.co/alexever/Litho-Qwen4-H3) · [Drama](https://huggingface.co/alexever/Litho-Qwen4-Drama)
@@ -18,6 +18,9 @@ Can a language model gain a new way to express an idea while its own weights sta
 Each interface has its own parameters and input contract. Wan uses layers 20, 30 and 40. H3 and Drama also use a layer-zero signal with different extraction points. Switching language backbones would require new alignment and evaluation.
 
 ## Run Wan
+
+Use Linux with the Python 3.12 development headers, a C compiler and CUDA. The pinned Qwen4 snapshot provides custom tokenizer and processor code. Review [that revision](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/tree/96ea0a8503cae69ab63ba4710bce595e50d2998e) before use.
+
 
 ```bash
 git clone https://github.com/ac1982/Apparatus.git

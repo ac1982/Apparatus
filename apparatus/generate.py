@@ -157,7 +157,7 @@ def extract_csr_multilayer_with_vis_tags(
 @torch.no_grad()
 def extract(prompt):
     qwen_dir = Path(snapshot_download("Qwen/Qwen4-35B-A3B-FP8", revision="96ea0a8503cae69ab63ba4710bce595e50d2998e"))
-    tok = AutoTokenizer.from_pretrained(str(qwen_dir), trust_remote_code=False)
+    tok = AutoTokenizer.from_pretrained(str(qwen_dir), trust_remote_code=True)
     model = AutoModelForCausalLM.from_pretrained(
         str(qwen_dir), device_map="auto", dtype="auto", trust_remote_code=False
     ).eval()

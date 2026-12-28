@@ -16,3 +16,4 @@ torchvision==0.24.1
 av==19.1.0
 einops==0.8.2
 kernels==0.19.3
+tiktoken

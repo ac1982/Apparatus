@@ -347,7 +347,7 @@ def run_qwen4(prompts: list[str]) -> None:
     q4_snap = snapshot_download("Qwen/Qwen4-35B-A3B-FP8",revision="96ea0a8503cae69ab63ba4710bce595e50d2998e",local_files_only=True)
     t0 = time.time()
     print("[L019-v3-Q4] Loading Qwen4-35B-A3B-FP8...", flush=True)
-    proc = AutoProcessor.from_pretrained(str(q4_snap), local_files_only=True, trust_remote_code=False)
+    proc = AutoProcessor.from_pretrained(str(q4_snap), local_files_only=True, trust_remote_code=True)
     tok = proc.tokenizer
     if tok.pad_token_id is None:
         tok.pad_token_id = tok.eos_token_id

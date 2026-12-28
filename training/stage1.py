@@ -308,7 +308,7 @@ def main() -> None:
     print(f"[L018-S1] Open-vocab loaded: OpenVidHD={len(openvid)}, CC={len(cc_caps)}, VidProM={len(vidprom)}", flush=True)
 
     qwen_dir = Path(snapshot_download("Qwen/Qwen4-35B-A3B-FP8", revision="96ea0a8503cae69ab63ba4710bce595e50d2998e", local_files_only=True))
-    tok = AutoTokenizer.from_pretrained(str(qwen_dir), trust_remote_code=False)
+    tok = AutoTokenizer.from_pretrained(str(qwen_dir), trust_remote_code=True)
     model = AutoModelForCausalLM.from_pretrained(
         str(qwen_dir), device_map="auto", dtype="auto", trust_remote_code=False
     ).eval()

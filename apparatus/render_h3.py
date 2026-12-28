@@ -151,7 +151,7 @@ def precompute_qwen4_v4_embeds(jobs: list[dict], ckpt_path: Path, force: bool = 
     t0 = time.time()
     q4_snap = snapshot_download("Qwen/Qwen4-35B-A3B-FP8", revision=Q4_REV)
     print(f"[Q4-V4] Loading Qwen4-35B-A3B-FP8 + ConnectorV4 ({len(todo)} jobs)...", flush=True)
-    proc = AutoProcessor.from_pretrained(str(q4_snap), local_files_only=True, trust_remote_code=False)
+    proc = AutoProcessor.from_pretrained(str(q4_snap), local_files_only=True, trust_remote_code=True)
     tok = proc.tokenizer
     model = Qwen4MoeForConditionalGeneration.from_pretrained(
         str(q4_snap), local_files_only=True, dtype="auto", device_map="cuda"
