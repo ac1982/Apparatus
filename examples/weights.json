@@ -1,14 +1,21 @@
 {
   "Wan": {
-    "revision": "1b340128712c8d1692b2936207705f99b8314600",
+    "revision": "70d229fe523d392a403a7039b17f83e8fde7ec70",
     "sha256": {
       "connector.safetensors": "21000dda6e057ecd010ff708d8f9d2fc084b57e46a49a148237551ef372e5825"
     }
   },
   "H3": {
-    "revision": "4efe4d44b37363401bc22c1009b35c0ddc89bf90",
+    "revision": "15603613a23f61613eb825c3ac94340dd84c7036",
     "sha256": {
       "connector.safetensors": "5e5f16d80de413249b6144fe7f61d394041ebcb5f7a81cd2915e0dac4d228e51"
+    }
+  },
+  "Drama": {
+    "revision": "6e2500a74c93caa374e0e58a7e60f0cf94c9c8d8",
+    "sha256": {
+      "connector.safetensors": "fdefcfe364c3e1deac409ea568643f10105000ccd59321fb40d388eb28534a7d",
+      "tower.safetensors": "4bfcaebad946b671076ba98e94c272b950ec1538a9eb1cb8ac2338ffcccf40b2"
     }
   }
 }

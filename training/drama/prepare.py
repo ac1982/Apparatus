@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import io
+import json
 from pathlib import Path
 import tarfile
 from urllib.request import urlopen
@@ -11,10 +12,21 @@ from huggingface_hub import snapshot_download
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group(required=True)
+    mode = parser.add_mutually_exclusive_group(required=False)
     mode.add_argument("--train", action="store_true", help="Include teacher, ASR and dataset")
     mode.add_argument("--upstream-only", action="store_true", help="Use weights you already have")
     args = parser.parse_args()
+    if not args.train and not args.upstream_only:
+        manifest = Path(__file__).resolve().parents[2] / "examples" / "weights.json"
+        release = json.loads(manifest.read_text())["Drama"]
+        dest = Path("weights/drama")
+        snapshot_download("alexever/Litho-Qwen4-Drama", revision=release["revision"],
+                          allow_patterns=[*release["sha256"], "LICENSE", "Notice.txt"],
+                          local_dir=dest, token=False)
+        for name, digest in release["sha256"].items():
+            with (dest / name).open("rb") as stream:
+                if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                    raise RuntimeError(f"Checksum mismatch for {name}")
     snapshot_download("Qwen/Qwen4-35B-A3B-FP8", revision="96ea0a8503cae69ab63ba4710bce595e50d2998e",
                       local_dir="data/qwen4")
     files = ["config.json", "model.safetensors.index.json", "codec.pth",

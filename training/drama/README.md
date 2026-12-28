@@ -8,21 +8,20 @@ Read the [Fish Audio Community License](https://huggingface.co/fishaudio/drama-3
 
 ## Checkpoint status
 
-The retrained candidate introduced audible repetitions on short inputs. The Hub repository contains the study and comparison results. There are no public Drama connector or tower files. Run the training workflow below to build your own, or use a compatible pair you already have. A successful synthesis only verifies the pipeline.
+The [connector](https://huggingface.co/alexever/Litho-Qwen4-Drama/resolve/main/connector.safetensors?download=true) and [adapted tower](https://huggingface.co/alexever/Litho-Qwen4-Drama/resolve/main/tower.safetensors?download=true) are a matched research checkpoint. Both are available without login. Short utterances can contain repeated syllables. See the [paired evaluations](https://huggingface.co/alexever/Litho-Qwen4-Drama/blob/main/comparison.json).
 
-## Setup and synthesis with local weights
+## Setup and synthesis
 
-Start at the repository root in a new Python 3.12 environment on Linux. Use a CUDA build of PyTorch 2.9.1 and matching torchvision and torchaudio wheels. We use Blackwell with 96 GiB of VRAM, Python development headers, a C compiler and FFmpeg. Install the pinned codec helpers without their legacy dependency overrides. Review the pinned code for [Fish Speech](https://github.com/fishaudio/fish-speech/tree/0f8a12e8a651062fdee9c33a894bdccd3a8513f1) and the Qwen4 processor before use. Accept the model terms in a browser and log in via the interactive Hub prompt.
+Start at the repository root in a new Python 3.12 environment on Linux. Use a CUDA build of PyTorch 2.9.1 and matching torchvision and torchaudio wheels. We use Blackwell with 96 GiB of VRAM, Python development headers, a C compiler and FFmpeg. Install the pinned codec helpers without their legacy dependency overrides. Review the pinned code for [Fish Speech](https://github.com/fishaudio/fish-speech/tree/0f8a12e8a651062fdee9c33a894bdccd3a8513f1) and the Qwen4 processor before use.
 
 ```sh
 python -m pip install -r training/drama/requirements.txt
 python -m pip install --no-deps descript-audio-codec==1.0.0 descript-audiotools==0.7.2 torch-stoi==0.2.3
-hf auth login
-python training/drama/prepare.py --upstream-only
+python training/drama/prepare.py
 python training/drama/speak.py "A little sunlight reached the window." --output sunlight.mp3
 ```
 
-The first command that uses Qwen4 may need network access to initialize Hugging Face kernels. Use a dedicated directory for each run. The preparation script writes pinned inputs to `data/`. Place `connector.safetensors` and `tower.safetensors` under `weights/drama/` before synthesis. A normal synthesis run downloads only two upstream Drama shards plus codec and configuration. Choose a new output filename. For long text, split at punctuation into short sentences. The CLI rejects inputs longer than 24 words and reports failure if generation reaches its frame budget.
+The first command that uses Qwen4 may need network access to initialize Hugging Face kernels. Use a dedicated directory for each run. The preparation script writes pinned inputs to `data/`. It downloads the learned pair to `weights/drama/` and verifies both files. If you have already placed the pair there, use `--upstream-only` to skip the interface download. A normal synthesis run downloads only two upstream Drama shards plus codec and configuration. Choose a new output filename. For long text, split at punctuation into short sentences. The CLI rejects inputs longer than 24 words and reports failure if generation reaches its frame budget.
 
 ## Train and evaluate
 

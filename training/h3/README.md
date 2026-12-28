@@ -2,14 +2,13 @@
 
 **Powered by MiniMax H3** · AC @ Pulseweave Lab
 
-The [connector](https://huggingface.co/alexever/Litho-Qwen4-H3) replaces the native text encoder at inference. The remaining H3 components are loaded separately. Review the [MiniMax H3 license](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) and request access before running. Access is reviewed manually. The default terms exclude the EU, UK, USA and Republic of Korea. Do not redistribute to excluded territories. Use the GitHub issue tracker to report concerns.
+The [connector](https://huggingface.co/alexever/Litho-Qwen4-H3) replaces the native text encoder at inference. The remaining H3 components are loaded separately. Review the [MiniMax H3 license](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) before running. The [V4 weights](https://huggingface.co/alexever/Litho-Qwen4-H3/resolve/main/connector.safetensors?download=true) are directly downloadable. The default terms exclude the EU, UK, USA and Republic of Korea. Do not redistribute to excluded territories. Use the GitHub issue tracker to report concerns.
 
 ## Generate a short clip
 
-Run from the repository root in the Python 3.12 environment described in the main README. Log in using the interactive Hugging Face prompt. Keep your access token out of scripts, issue reports and command history.
+Run from the repository root in the Python 3.12 environment described in the main README.
 
 ```sh
-hf auth login
 python -m apparatus.render_h3 "A ceramic cup rests on a table. A soft breeze stirs the curtains. Quiet room tone. No music." --frames 124 --output cup.mp4
 ```
 

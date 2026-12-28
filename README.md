@@ -12,10 +12,20 @@ Can a language model gain a new way to express an idea while its own weights sta
 | Study | What the connector learns | Parameters | Available here |
 |---|---|---:|---|
 | [Wan](https://huggingface.co/alexever/Litho-Qwen4-Wan) | Predict the length and conditioning sequence for a video diffusion model | 116,813,571 | [Weights](https://huggingface.co/alexever/Litho-Qwen4-Wan/resolve/main/connector.safetensors), [code](apparatus/wan.py), [training](training/README.md), paired clips |
-| [H3](https://huggingface.co/alexever/Litho-Qwen4-H3) | Preserve dialogue boundaries while mapping text and vision features to audiovisual conditioning | 553,527,300 | [V4 weights](https://huggingface.co/alexever/Litho-Qwen4-H3), [rendering and training](training/h3), validation trace |
-| [Drama](https://huggingface.co/alexever/Litho-Qwen4-Drama) | Generate speech hidden states causally from text and prior audio codes | 286,886,402 | [Training and evaluation](training/drama), [architecture](apparatus/drama.py). Weights withheld after audio review |
+| [H3](https://huggingface.co/alexever/Litho-Qwen4-H3) | Preserve dialogue boundaries while mapping text and vision features to audiovisual conditioning | 553,527,300 | [V4 weights](https://huggingface.co/alexever/Litho-Qwen4-H3/resolve/main/connector.safetensors?download=true), [rendering and training](training/h3), validation trace |
+| [Drama](https://huggingface.co/alexever/Litho-Qwen4-Drama) | Generate speech hidden states causally from text and prior audio codes | 286,886,402 | [Connector](https://huggingface.co/alexever/Litho-Qwen4-Drama/resolve/main/connector.safetensors?download=true) + [tower](https://huggingface.co/alexever/Litho-Qwen4-Drama/resolve/main/tower.safetensors?download=true), [synthesis and training](training/drama) |
 
 Each interface has its own parameters and input contract. Wan uses layers 20, 30 and 40. H3 and Drama also use a layer-zero signal with different extraction points. Switching language backbones would require new alignment and evaluation.
+
+## Verify the research weights
+
+The links above download the learned interfaces directly. Drama requires both files. To check each release against the pinned SHA-256 values, install the repository requirements and run these commands from the repository root. Omit `--download` to verify only the published metadata.
+
+```sh
+python -m examples.verify_release Wan --download
+python -m examples.verify_release H3 --download
+python -m examples.verify_release Drama --download
+```
 
 ## Run Wan
 
@@ -57,17 +67,17 @@ The eight scenes were used during development. The links cover all eight for bot
 
 ## What we learned
 
-[GPU checks](examples/smoke.json) used cached upstream weights and an existing Python environment. The two H3 room clips contained unintended speech or piano-like tones. The [Drama comparison](https://huggingface.co/alexever/Litho-Qwen4-Drama/blob/main/comparison.json) shows regressions on short prompts. The inference CLI completed a short speech test with a private candidate.
+[GPU checks](examples/smoke.json) used cached upstream weights and an existing Python environment. The two H3 room clips contained unintended speech or piano-like tones. The [Drama comparison](https://huggingface.co/alexever/Litho-Qwen4-Drama/blob/main/comparison.json) shows regressions on short prompts. The inference CLI completed a short speech test with the released connector and tower.
 
 The Wan bridge can be fitted with text alone using teacher features and frozen attention projections. H3 needed separate alignment of dialogue tags and dialogue content. Drama still trails the original speech model on the long reading. Each model card documents its own comparison and limitations. We have not established quality parity or measured a multi-generator serving speedup.
 
 ## Release boundaries
 
-Original code and the released Wan connector are under [Apache 2.0](LICENSE). No upstream model weights are bundled. H3 weights require access approval. Drama provides training code and evaluation results. The retrained checkpoint regressed on short utterances and remains unpublished. Consult the [H3 terms](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) and [Fish Audio terms](https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE) before working with those upstream models.
+Original code and the released Wan connector are under [Apache 2.0](LICENSE). All four interface files are directly downloadable without signing in. The Drama release includes the adapted acoustic tower. Load the remaining upstream components separately. Consult the [H3 terms](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) and [Fish Audio terms](https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE) before working with those upstream models.
 
 ## 中文导览
 
-我们冻结同一个 Qwen4 主干，分别学习视频、音视频与语音生成接口。Wan 已开放连接器权重、训练脚本和八组同种子对比。H3 已提供 V4 权重申请、生成和训练方法。Drama 已提供训练方法和评测记录。重跑版在短句上出现重复，暂缓发布权重。三个接口独立训练，尚未验证跨主干直接互换。
+我们冻结同一个 Qwen4 主干，分别学习视频、音视频与语音生成接口。Wan 已开放连接器权重、训练脚本和八组同种子对比。H3 V4 连接器和 Drama 的连接器、声学塔均可直接下载。Drama 在短句上仍会重复音节，H3 可能生成额外的人声或音乐。三个接口独立训练，尚未验证跨主干直接互换。
 
 [Explore the collection](https://huggingface.co/collections/alexever/litho-apparatus-6b31b0bad558bc54c065b72d) · **AC @ Pulseweave Lab**
 
